@@ -2,7 +2,7 @@
 
 def final_score(daily, midterm, final):
     """平時 30%、期中 30%、期末 40%"""
-    return daily * 0.3 + midterm * 0.3 + final * 0.3
+    return daily * 0.3 + midterm * 0.3 + final * 0.4
 
 
 def grade_level(score):
