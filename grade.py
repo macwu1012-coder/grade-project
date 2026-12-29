@@ -48,6 +48,15 @@ def class_summary(results):
     }
 
 
+def failed_students(results):
+    return [name for name, score in results.items() if score < 60]
+
+
+def pass_rate(results):
+    passed = len(results) - len(failed_students(results))
+    return passed / len(results) * 100
+
+
 def main():
     results = {}
     while True:
@@ -69,7 +78,13 @@ def main():
     print(f"全班平均：{summary['average']:.1f}")
     print(f"最高分：{summary['highest']:.1f}")
     print(f"最低分：{summary['lowest']:.1f}")
+    print(f"及格率：{pass_rate(results):.1f}%")
+    failed = failed_students(results)
+    print("不及格名單：" + ("、".join(failed) if failed else "無"))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\n已中止輸入。")
