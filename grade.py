@@ -18,7 +18,17 @@ def grade_level(score):
 
 
 def ask_score(label):
-    return float(input(f"{label}成績："))
+    """重複詢問，直到輸入 0 到 100 的數字"""
+    while True:
+        text = input(f"{label}成績：")
+        try:
+            score = float(text)
+        except ValueError:
+            print("請輸入數字。")
+            continue
+        if 0 <= score <= 100:
+            return score
+        print("成績必須在 0 到 100 之間。")
 
 
 def read_student():
@@ -44,9 +54,16 @@ def main():
         name = input("學生姓名（直接按 Enter 結束）：").strip()
         if not name:
             break
+        if name in results:
+            print("這位學生已經輸入過了。")
+            continue
         total = read_student()
         results[name] = total
         print(f"{name} 總成績：{total:.1f}，等第：{grade_level(total)}")
+
+    if not results:
+        print("沒有輸入任何學生。")
+        return
 
     summary = class_summary(results)
     print(f"全班平均：{summary['average']:.1f}")
